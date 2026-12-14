@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_reservation" model="ir.actions.report">
+        <field name="name">Reservation Confirmation</field>
+        <field name="model">restaurant.reservation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">restaurant_reservation.report_reservation</field>
+        <field name="report_file">restaurant_reservation.report_reservation</field>
+        <field name="print_report_name">'Reservation - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_restaurant_reservation"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

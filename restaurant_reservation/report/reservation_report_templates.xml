@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_reservation_document">
+        <t t-call="web.external_layout">
+            <t t-set="reservation" t-value="reservation.with_context(lang=reservation.partner_id.lang)"/>
+            <div class="page">
+                <h2>Reservation <span t-field="reservation.name"/></h2>
+                <p class="text-muted" t-if="reservation.state == 'cancelled'">This reservation has been cancelled.</p>
+                <table class="table table-sm mt-4">
+                    <tbody>
+                        <tr>
+                            <th class="w-25">Customer</th>
+                            <td>
+                                <span t-field="reservation.partner_id"/>
+                                <span t-if="reservation.phone"> - <span t-field="reservation.phone"/></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Arrival</th>
+                            <td><span t-field="reservation.date_start" t-options="{'widget': 'datetime'}"/></td>
+                        </tr>
+                        <tr>
+                            <th>Expected end</th>
+                            <td><span t-field="reservation.date_end" t-options="{'widget': 'datetime'}"/></td>
+                        </tr>
+                        <tr>
+                            <th>Guests</th>
+                            <td><span t-field="reservation.guest_count"/></td>
+                        </tr>
+                        <tr t-if="reservation.table_id">
+                            <th>Table</th>
+                            <td>
+                                <span t-field="reservation.table_id.name"/>
+                                (<span t-field="reservation.table_id.area"/>)
+                            </td>
+                        </tr>
+                        <tr t-if="reservation.occasion">
+                            <th>Occasion</th>
+                            <td><span t-field="reservation.occasion"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div t-if="reservation.note" class="mt-3">
+                    <strong>Special requests</strong>
+                    <p t-field="reservation.note"/>
+                </div>
+                <p class="mt-5">We look forward to welcoming you.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_reservation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="reservation">
+                <t t-call="restaurant_reservation.report_reservation_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>
