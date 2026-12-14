@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_reservation_no_show" model="ir.cron">
+        <field name="name">Restaurant: mark no-shows</field>
+        <field name="model_id" ref="model_restaurant_reservation"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_mark_no_show()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
