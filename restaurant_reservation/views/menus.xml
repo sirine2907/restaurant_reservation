@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_restaurant_root"
+              name="Restaurant"
+              web_icon="restaurant_reservation,static/description/icon.png"
+              groups="group_restaurant_user"
+              sequence="45"/>
+
+    <menuitem id="menu_restaurant_reservations"
+              name="Reservations"
+              parent="menu_restaurant_root"
+              sequence="10"/>
+    <menuitem id="menu_restaurant_reservation_today"
+              name="Today"
+              parent="menu_restaurant_reservations"
+              action="action_restaurant_reservation_today"
+              sequence="5"/>
+    <menuitem id="menu_restaurant_reservation_all"
+              name="All Reservations"
+              parent="menu_restaurant_reservations"
+              action="action_restaurant_reservation"
+              sequence="10"/>
+
+    <menuitem id="menu_restaurant_tables"
+              name="Tables"
+              parent="menu_restaurant_root"
+              action="action_restaurant_table"
+              sequence="20"/>
+
+    <menuitem id="menu_restaurant_reporting"
+              name="Reporting"
+              parent="menu_restaurant_root"
+              action="action_restaurant_reservation_analysis"
+              groups="group_restaurant_manager"
+              sequence="30"/>
+</odoo>
