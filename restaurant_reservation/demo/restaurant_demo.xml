@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tables -->
+    <record id="table_t1" model="restaurant.table">
+        <field name="name">T1</field><field name="capacity">2</field><field name="area">inside</field><field name="sequence">1</field>
+    </record>
+    <record id="table_t2" model="restaurant.table">
+        <field name="name">T2</field><field name="capacity">2</field><field name="area">inside</field><field name="sequence">2</field>
+    </record>
+    <record id="table_t3" model="restaurant.table">
+        <field name="name">T3</field><field name="capacity">4</field><field name="area">inside</field><field name="sequence">3</field>
+    </record>
+    <record id="table_t4" model="restaurant.table">
+        <field name="name">T4</field><field name="capacity">6</field><field name="area">inside</field><field name="sequence">4</field>
+    </record>
+    <record id="table_terrace_1" model="restaurant.table">
+        <field name="name">Terrace 1</field><field name="capacity">4</field><field name="area">terrace</field>
+        <field name="note">Sea view</field>
+    </record>
+    <record id="table_terrace_2" model="restaurant.table">
+        <field name="name">Terrace 2</field><field name="capacity">4</field><field name="area">terrace</field>
+    </record>
+    <record id="table_private" model="restaurant.table">
+        <field name="name">Salon</field><field name="capacity">12</field><field name="area">private</field>
+    </record>
+
+    <!-- Customers -->
+    <record id="partner_amira" model="res.partner">
+        <field name="name">Amira Ben Salah</field><field name="phone">+216 22 123 456</field>
+        <field name="email">amira.bensalah@example.com</field>
+    </record>
+    <record id="partner_youssef" model="res.partner">
+        <field name="name">Youssef Trabelsi</field><field name="phone">+216 98 765 432</field>
+    </record>
+    <record id="partner_leila" model="res.partner">
+        <field name="name">Leila Mansour</field><field name="phone">+216 55 444 333</field>
+        <field name="email">leila.mansour@example.com</field>
+    </record>
+    <record id="partner_acme" model="res.partner">
+        <field name="name">Sahel Consulting</field><field name="is_company" eval="True"/>
+        <field name="email">contact@sahel-consulting.example.com</field>
+    </record>
+
+    <record id="partner_karim" model="res.partner">
+        <field name="name">Karim Jaziri</field><field name="phone">+216 20 111 222</field>
+    </record>
+    <record id="partner_sonia" model="res.partner">
+        <field name="name">Sonia Haddad</field><field name="phone">+216 50 333 444</field>
+        <field name="email">sonia.haddad@example.com</field>
+    </record>
+    <record id="partner_mehdi" model="res.partner">
+        <field name="name">Mehdi Gharbi</field><field name="phone">+216 97 555 666</field>
+    </record>
+    <record id="partner_ines" model="res.partner">
+        <field name="name">Ines Bouazizi</field><field name="phone">+216 29 777 888</field>
+        <field name="email">ines.bouazizi@example.com</field>
+    </record>
+
+    <!-- Reservations (dates relative to the installation day, in UTC) -->
+    <record id="reservation_seated_now" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_youssef"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() - relativedelta(minutes=30)).strftime('%Y-%m-%d %H:%M:00')"/>
+        <field name="guest_count">2</field>
+        <field name="table_id" ref="table_t1"/>
+        <field name="state">seated</field>
+    </record>
+    <record id="reservation_tonight" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_amira"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(hours=3)).strftime('%Y-%m-%d %H:00:00')"/>
+        <field name="guest_count">4</field>
+        <field name="table_id" ref="table_terrace_1"/>
+        <field name="occasion">birthday</field>
+        <field name="note">Birthday cake at dessert, please.</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="reservation_tomorrow_business" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_acme"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 11:30:00')"/>
+        <field name="guest_count">9</field>
+        <field name="table_id" ref="table_private"/>
+        <field name="occasion">business</field>
+        <field name="duration">3</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="reservation_tomorrow_draft" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_leila"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 19:00:00')"/>
+        <field name="guest_count">3</field>
+        <field name="note">High chair for a toddler.</field>
+    </record>
+    <record id="reservation_in_two_days" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_amira"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=2)).strftime('%Y-%m-%d 20:00:00')"/>
+        <field name="guest_count">2</field>
+        <field name="table_id" ref="table_t2"/>
+        <field name="occasion">anniversary</field>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="reservation_yesterday_done" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_leila"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() - relativedelta(days=1)).strftime('%Y-%m-%d 19:30:00')"/>
+        <field name="guest_count">5</field>
+        <field name="table_id" ref="table_t4"/>
+        <field name="state">done</field>
+    </record>
+    <record id="reservation_cancelled" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_youssef"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=3)).strftime('%Y-%m-%d 13:00:00')"/>
+        <field name="guest_count">4</field>
+        <field name="table_id" ref="table_t3"/>
+        <field name="state">cancelled</field>
+        <field name="cancel_reason">Cancelled by the customer</field>
+    </record>
+    <record id="reservation_week_1" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_karim"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 20:00:00')"/>
+        <field name="guest_count">4</field>
+        <field name="table_id" ref="table_t3"/>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="reservation_week_2" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_sonia"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 21:00:00')"/>
+        <field name="guest_count">2</field>
+        <field name="table_id" ref="table_terrace_2"/>
+        <field name="state">confirmed</field>
+        <field name="occasion">anniversary</field>
+    </record>
+    <record id="reservation_week_3" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_acme"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=2)).strftime('%Y-%m-%d 12:30:00')"/>
+        <field name="guest_count">6</field>
+        <field name="table_id" ref="table_t4"/>
+        <field name="state">confirmed</field>
+        <field name="occasion">business</field>
+    </record>
+    <record id="reservation_week_4" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_mehdi"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=2)).strftime('%Y-%m-%d 19:30:00')"/>
+        <field name="guest_count">4</field>
+        <field name="table_id" ref="table_terrace_1"/>
+    </record>
+    <record id="reservation_week_5" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_ines"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=3)).strftime('%Y-%m-%d 20:30:00')"/>
+        <field name="guest_count">2</field>
+        <field name="table_id" ref="table_t1"/>
+        <field name="state">confirmed</field>
+        <field name="occasion">anniversary</field>
+    </record>
+    <record id="reservation_week_6" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_sonia"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=4)).strftime('%Y-%m-%d 13:00:00')"/>
+        <field name="guest_count">10</field>
+        <field name="table_id" ref="table_private"/>
+        <field name="state">confirmed</field>
+        <field name="occasion">birthday</field>
+        <field name="note">Birthday lunch, 10 people, one vegetarian.</field>
+    </record>
+    <record id="reservation_week_7" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_karim"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=4)).strftime('%Y-%m-%d 19:00:00')"/>
+        <field name="guest_count">3</field>
+    </record>
+    <record id="reservation_week_8" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_leila"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=5)).strftime('%Y-%m-%d 20:00:00')"/>
+        <field name="guest_count">5</field>
+        <field name="table_id" ref="table_t4"/>
+        <field name="state">confirmed</field>
+    </record>
+    <record id="reservation_week_9" model="restaurant.reservation">
+        <field name="partner_id" ref="partner_mehdi"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.now() + relativedelta(days=6)).strftime('%Y-%m-%d 21:00:00')"/>
+        <field name="guest_count">2</field>
+        <field name="table_id" ref="table_terrace_2"/>
+        <field name="state">confirmed</field>
+    </record>
+</odoo>
