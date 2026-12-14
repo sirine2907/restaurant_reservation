@@ -1,0 +1,960 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 11:06+0000\n"
+"PO-Revision-Date: 2026-12-14 11:06+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#. module: restaurant_reservation
+#: model:ir.actions.report,print_report_name:restaurant_reservation.action_report_reservation
+msgid "'Reservation - %s' % (object.name or '').replace('/', '-')"
+msgstr "'Réservation - %s' % (object.name or '').replace('/', '-')"
+
+#. module: restaurant_reservation
+#: model:mail.template,body_html:restaurant_reservation.mail_template_reservation_confirmed
+msgid ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Hello <t t-out=\"object.partner_id.name or ''\">Customer</t>,</p>\n"
+"    <p>\n"
+"        Your reservation <strong t-out=\"object.name or ''\">RES/2026/0001</strong> is confirmed:\n"
+"    </p>\n"
+"    <ul>\n"
+"        <li>Date: <strong t-out=\"format_datetime(object.date_start, tz=object.partner_id.tz or user.tz, dt_format='EEEE d MMMM y, HH:mm')\">Friday 12 December 2026, 20:00</strong></li>\n"
+"        <li>Guests: <strong t-out=\"object.guest_count\">2</strong></li>\n"
+"        <li t-if=\"object.table_id\">Table: <strong t-out=\"object.table_id.name\">T1</strong></li>\n"
+"    </ul>\n"
+"    <p t-if=\"object.note\">Your request: <em t-out=\"object.note\">Window seat</em></p>\n"
+"    <p>See you soon,<br><t t-out=\"object.company_id.name or ''\">My Restaurant</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"    <p>Bonjour <t t-out=\"object.partner_id.name or ''\">Client</t>,</p>\n"
+"    <p>\n"
+"        Votre réservation <strong t-out=\"object.name or ''\">RES/2026/0001</strong> est confirmée :\n"
+"    </p>\n"
+"    <ul>\n"
+"        <li>Date : <strong t-out=\"format_datetime(object.date_start, tz=object.partner_id.tz or user.tz, dt_format='EEEE d MMMM y, HH:mm', lang_code=object.partner_id.lang)\">vendredi 12 décembre 2026, 20:00</strong></li>\n"
+"        <li>Couverts : <strong t-out=\"object.guest_count\">2</strong></li>\n"
+"        <li t-if=\"object.table_id\">Table : <strong t-out=\"object.table_id.name\">T1</strong></li>\n"
+"    </ul>\n"
+"    <p t-if=\"object.note\">Votre demande : <em t-out=\"object.note\">Près de la fenêtre</em></p>\n"
+"    <p>À très bientôt,<br><t t-out=\"object.company_id.name or ''\">Mon restaurant</t></p>\n"
+"</div>\n"
+"        "
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_kanban
+msgid "<i class=\"fa fa-calendar me-1\" title=\"Upcoming\"/>"
+msgstr "<i class=\"fa fa-calendar me-1\" title=\"À venir\"/>"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_kanban
+msgid "<i class=\"fa fa-clock-o me-1\" title=\"Arrival\"/>"
+msgstr "<i class=\"fa fa-clock-o me-1\" title=\"Arrivée\"/>"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_kanban
+msgid "<i class=\"fa fa-cutlery me-1\" title=\"Table\"/>"
+msgstr "<i class=\"fa fa-cutlery me-1\" title=\"Table\"/>"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_kanban
+msgid "<i class=\"fa fa-exclamation-circle me-1\" title=\"No table\"/>No table yet"
+msgstr ""
+"<i class=\"fa fa-exclamation-circle me-1\" title=\"Pas de table\"/>Pas "
+"encore de table"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_kanban
+msgid "<i class=\"fa fa-users me-1\" title=\"Capacity\"/>"
+msgstr "<i class=\"fa fa-users me-1\" title=\"Capacité\"/>"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_kanban
+msgid "<i class=\"fa fa-users me-1\" title=\"Guests\"/>"
+msgstr "<i class=\"fa fa-users me-1\" title=\"Couverts\"/>"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "<span>hours</span>"
+msgstr "<span>heures</span>"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+msgid "<strong>Special requests</strong>"
+msgstr "<strong>Demandes particulières</strong>"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_table__is_occupied
+msgid "A reservation is currently seated at this table."
+msgstr "Des clients sont actuellement installés à cette table."
+
+#. module: restaurant_reservation
+#: model:ir.model.constraint,message:restaurant_reservation.constraint_restaurant_reservation_guest_count_positive
+msgid "A reservation needs at least one guest."
+msgstr "Une réservation doit compter au moins un couvert."
+
+#. module: restaurant_reservation
+#: model:ir.model.constraint,message:restaurant_reservation.constraint_restaurant_table_name_company_uniq
+msgid "A table with this name already exists."
+msgstr "Une table porte déjà ce nom."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_needaction
+msgid "Action Needed"
+msgstr "Action nécessaire"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__active
+msgid "Active"
+msgstr "Active"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_ids
+msgid "Activities"
+msgstr "Activités"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Décoration d'exception d'activité"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_state
+msgid "Activity State"
+msgstr "État de l'activité"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icône du type d'activité"
+
+#. module: restaurant_reservation
+#: model:ir.ui.menu,name:restaurant_reservation.menu_restaurant_reservation_all
+msgid "All Reservations"
+msgstr "Toutes les réservations"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Allergies, high chair, window seat..."
+msgstr "Allergies, chaise haute, près de la fenêtre..."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__occasion__anniversary
+msgid "Anniversary"
+msgstr "Anniversaire de mariage"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_form
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_search
+msgid "Archived"
+msgstr "Archivée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__area
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__area
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_search
+msgid "Area"
+msgstr "Zone"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__date_start
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+msgid "Arrival"
+msgstr "Arrivée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__arrival_display
+msgid "Arrival (short)"
+msgstr "Arrivée (abrégée)"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "Arrival Date"
+msgstr "Date d'arrivée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__occasion__birthday
+msgid "Birthday"
+msgstr "Anniversaire"
+
+#. module: restaurant_reservation
+#: model_terms:ir.actions.act_window,help:restaurant_reservation.action_restaurant_reservation
+msgid "Book your first table"
+msgstr "Réservez votre première table"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Booking"
+msgstr "Réservation"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__occasion__business
+msgid "Business"
+msgstr "Repas d'affaires"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__cancel_reason
+msgid "Cancel Reason"
+msgstr "Motif d'annulation"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.reservation_cancel_wizard_view_form
+#, python-format
+msgid "Cancel Reservation"
+msgstr "Annuler la réservation"
+
+#. module: restaurant_reservation
+#: model:ir.model,name:restaurant_reservation.model_restaurant_reservation_cancel_wizard
+msgid "Cancel Reservations"
+msgstr "Annuler des réservations"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Cancellation"
+msgstr "Annulation"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__state__cancelled
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Cancelled"
+msgstr "Annulée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation_cancel_wizard__reason__customer
+msgid "Cancelled by the customer"
+msgstr "Annulée par le client"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "Cancelled: %s"
+msgstr "Annulée : %s"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "Cannot %(action)s reservation(s) %(names)s in their current state."
+msgstr ""
+"Impossible de %(action)s la/les réservation(s) %(names)s dans leur état "
+"actuel."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__capacity
+msgid "Capacity"
+msgstr "Capacité"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Close"
+msgstr "Clôturer"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__color
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__color
+msgid "Color"
+msgstr "Couleur"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__company_id
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__company_id
+msgid "Company"
+msgstr "Société"
+
+#. module: restaurant_reservation
+#: model:res.groups,comment:restaurant_reservation.group_restaurant_manager
+msgid "Configure tables, delete reservations, see reporting."
+msgstr "Configurer les tables, supprimer des réservations, voir les analyses."
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Confirm"
+msgstr "Confirmer"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__state__confirmed
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "Confirmed"
+msgstr "Confirmée"
+
+#. module: restaurant_reservation
+#: model_terms:ir.actions.act_window,help:restaurant_reservation.action_restaurant_table
+msgid "Create your first table"
+msgstr "Créez votre première table"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__create_uid
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__create_uid
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__create_date
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__create_date
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__partner_id
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Customer"
+msgstr "Client"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "Day"
+msgstr "Jour"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__details
+msgid "Details"
+msgstr "Détails"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.reservation_cancel_wizard_view_form
+msgid "Discard"
+msgstr "Abandonner"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__display_name
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__display_name
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__state__done
+msgid "Done"
+msgstr "Terminée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__state__draft
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation_cancel_wizard__reason__duplicate
+msgid "Duplicate booking"
+msgstr "Réservation en double"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__duration
+msgid "Duration"
+msgstr "Durée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__email
+msgid "Email"
+msgstr "E-mail"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__date_end
+msgid "Expected End"
+msgstr "Fin prévue"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__duration
+msgid "Expected duration in hours."
+msgstr "Durée prévue en heures."
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+msgid "Expected end"
+msgstr "Fin prévue"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Find a Table"
+msgstr "Trouver une table"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (Partenaires)"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône Font Awesome, par ex. fa-tasks"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_kanban
+msgid "Free"
+msgstr "Libre"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_search
+msgid "Free Now"
+msgstr "Libre maintenant"
+
+#. module: restaurant_reservation
+#: model_terms:ir.actions.act_window,help:restaurant_reservation.action_restaurant_table
+msgid "Give each table a name, an area and the number of seats."
+msgstr "Donnez à chaque table un nom, une zone et un nombre de places."
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_search
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__guest_count
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_tree
+msgid "Guests"
+msgstr "Couverts"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Guests Arrived"
+msgstr "Clients arrivés"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_graph
+msgid "Guests per Day"
+msgstr "Couverts par jour"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__has_message
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__id
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__id
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__id
+msgid "ID"
+msgstr "ID"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_exception_icon
+msgid "Icon"
+msgstr "Icône"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une exception d'activité."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur d'envoi."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_table__area__inside
+msgid "Inside"
+msgstr "Salle"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__write_uid
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__write_uid
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__write_date
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__write_date
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: restaurant_reservation
+#: model:res.groups,comment:restaurant_reservation.group_restaurant_user
+msgid "Manage reservations (hosts, waiters)."
+msgstr "Gérer les réservations (accueil, serveurs)."
+
+#. module: restaurant_reservation
+#: model:res.groups,name:restaurant_reservation.group_restaurant_manager
+msgid "Manager"
+msgstr "Responsable"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_table__capacity
+msgid "Maximum number of guests."
+msgstr "Nombre maximum de couverts."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Échéance de mon activité"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "My Reservations"
+msgstr "Mes réservations"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "New"
+msgstr "Nouveau"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Échéance de la prochaine activité"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé de la prochaine activité"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type de la prochaine activité"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "No free table for %(guests)s guests at %(date)s."
+msgstr "Aucune table libre pour %(guests)s couverts le %(date)s."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__state__no_show
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "No-show"
+msgstr "Absent"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "No-shows"
+msgstr "Absents"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__note
+msgid "Note"
+msgstr "Note"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_form
+msgid "Notes (window, wheelchair access...)"
+msgstr "Notes (fenêtre, accès fauteuil roulant...)"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__message_has_error_counter
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec une erreur d'envoi"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__occasion
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+msgid "Occasion"
+msgstr "Occasion"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_form
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_kanban
+msgid "Occupied"
+msgstr "Occupée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__is_occupied
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_search
+msgid "Occupied Now"
+msgstr "Occupée maintenant"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.reservation_cancel_wizard_view_form
+msgid "Optional details, visible in the chatter"
+msgstr "Détails optionnels, visibles dans le chatter"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__occasion__other
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation_cancel_wizard__reason__other
+msgid "Other"
+msgstr "Autre"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__phone
+msgid "Phone"
+msgstr "Téléphone"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Print"
+msgstr "Imprimer"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_table__area__private
+msgid "Private Room"
+msgstr "Salon privé"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__rating_ids
+msgid "Ratings"
+msgstr "Évaluations"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__reason
+msgid "Reason"
+msgstr "Motif"
+
+#. module: restaurant_reservation
+#: model_terms:ir.actions.act_window,help:restaurant_reservation.action_restaurant_reservation
+msgid ""
+"Record a reservation, confirm it and Odoo picks the smallest free table for "
+"the party."
+msgstr ""
+"Enregistrez une réservation, confirmez-la et Odoo choisit la plus petite "
+"table libre adaptée."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__name
+msgid "Reference"
+msgstr "Référence"
+
+#. module: restaurant_reservation
+#: model:ir.ui.menu,name:restaurant_reservation.menu_restaurant_reporting
+msgid "Reporting"
+msgstr "Analyse"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__reservation_ids
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Reservation"
+msgstr "Réservation"
+
+#. module: restaurant_reservation
+#: model:ir.actions.report,name:restaurant_reservation.action_report_reservation
+msgid "Reservation Confirmation"
+msgstr "Confirmation de réservation"
+
+#. module: restaurant_reservation
+#: model:ir.actions.act_window,name:restaurant_reservation.action_restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation_cancel_wizard__reservation_ids
+#: model:ir.ui.menu,name:restaurant_reservation.menu_restaurant_reservations
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_calendar
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_tree
+msgid "Reservations"
+msgstr "Réservations"
+
+#. module: restaurant_reservation
+#: model:ir.actions.act_window,name:restaurant_reservation.action_restaurant_reservation_analysis
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_pivot
+msgid "Reservations Analysis"
+msgstr "Analyse des réservations"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Reset to Draft"
+msgstr "Remettre en brouillon"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__user_id
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__activity_user_id
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: restaurant_reservation
+#: model:ir.module.category,name:restaurant_reservation.module_category_restaurant
+#: model:ir.ui.menu,name:restaurant_reservation.menu_restaurant_root
+msgid "Restaurant"
+msgstr "Restaurant"
+
+#. module: restaurant_reservation
+#: model:ir.model,name:restaurant_reservation.model_restaurant_table
+msgid "Restaurant Table"
+msgstr "Table de restaurant"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation_cancel_wizard__reason__restaurant
+msgid "Restaurant closed / overbooked"
+msgstr "Restaurant fermé / complet"
+
+#. module: restaurant_reservation
+#: model:ir.actions.server,name:restaurant_reservation.ir_cron_reservation_no_show_ir_actions_server
+msgid "Restaurant: mark no-shows"
+msgstr "Restaurant : marquer les absents"
+
+#. module: restaurant_reservation
+#: model:mail.template,name:restaurant_reservation.mail_template_reservation_confirmed
+msgid "Restaurant: reservation confirmed"
+msgstr "Restaurant : réservation confirmée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_reservation__state__seated
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "Seated"
+msgstr "Installée"
+
+#. module: restaurant_reservation
+#: model:mail.template,description:restaurant_reservation.mail_template_reservation_confirmed
+msgid "Sent to the customer when a reservation is confirmed"
+msgstr "Envoyé au client lorsqu'une réservation est confirmée"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__note
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_form
+msgid "Special Requests"
+msgstr "Demandes particulières"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__state
+msgid "State"
+msgstr "État"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut basé sur les activités\n"
+"En retard : la date d'échéance est déjà dépassée\n"
+"Aujourd'hui : la date de l'activité est aujourd'hui\n"
+"Planifiée : activités futures."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__table_id
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_form
+msgid "Table"
+msgstr "Table"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid ""
+"Table %(table)s is already booked by %(other)s from %(start)s to %(end)s."
+msgstr ""
+"La table %(table)s est déjà réservée par %(other)s de %(start)s à %(end)s."
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "Table %(table)s seats %(capacity)s guests, not %(guests)s."
+msgstr "La table %(table)s accueille %(capacity)s couverts, pas %(guests)s."
+
+#. module: restaurant_reservation
+#: model:ir.model,name:restaurant_reservation.model_restaurant_reservation
+msgid "Table Reservation"
+msgstr "Réservation de table"
+
+#. module: restaurant_reservation
+#: model:ir.module.category,description:restaurant_reservation.module_category_restaurant
+msgid "Table reservations"
+msgstr "Réservations de tables"
+
+#. module: restaurant_reservation
+#: model:ir.actions.act_window,name:restaurant_reservation.action_restaurant_table
+#: model:ir.ui.menu,name:restaurant_reservation.menu_restaurant_tables
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_tree
+msgid "Tables"
+msgstr "Tables"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields.selection,name:restaurant_reservation.selection__restaurant_table__area__terrace
+msgid "Terrace"
+msgstr "Terrasse"
+
+#. module: restaurant_reservation
+#: model:ir.model.constraint,message:restaurant_reservation.constraint_restaurant_table_capacity_positive
+msgid "The capacity of a table must be positive."
+msgstr "La capacité d'une table doit être positive."
+
+#. module: restaurant_reservation
+#: model:ir.model.constraint,message:restaurant_reservation.constraint_restaurant_reservation_duration_positive
+msgid "The duration must be positive."
+msgstr "La durée doit être positive."
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+msgid "This reservation has been cancelled."
+msgstr "Cette réservation a été annulée."
+
+#. module: restaurant_reservation
+#: model:ir.actions.act_window,name:restaurant_reservation.action_restaurant_reservation_today
+#: model:ir.ui.menu,name:restaurant_reservation.menu_restaurant_reservation_today
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Type d'exception d'activité sur l'enregistrement."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_table__upcoming_count
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_reservation_view_search
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_form
+msgid "Upcoming"
+msgstr "À venir"
+
+#. module: restaurant_reservation
+#: model:res.groups,name:restaurant_reservation.group_restaurant_user
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.report_reservation_document
+msgid "We look forward to welcoming you."
+msgstr "Au plaisir de vous accueillir."
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,field_description:restaurant_reservation.field_restaurant_reservation__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: restaurant_reservation
+#: model:ir.model.fields,help:restaurant_reservation.field_restaurant_reservation__website_message_ids
+msgid "Website communication history"
+msgstr "Historique de communication du site web"
+
+#. module: restaurant_reservation
+#: model:mail.template,subject:restaurant_reservation.mail_template_reservation_confirmed
+msgid "Your table is booked - {{ object.name }}"
+msgstr "Votre table est réservée - {{ object.name }}"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "cancel"
+msgstr "annuler"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "close"
+msgstr "clôturer"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "confirm"
+msgstr "confirmer"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_form
+msgid "e.g. T1"
+msgstr "ex. T1"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "reset"
+msgstr "remettre en brouillon"
+
+#. module: restaurant_reservation
+#. odoo-python
+#: code:addons/restaurant_reservation/models/restaurant_reservation.py:0
+#, python-format
+msgid "seat"
+msgstr "installer"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_kanban
+msgid "seats"
+msgstr "places"
+
+#. module: restaurant_reservation
+#: model_terms:ir.ui.view,arch_db:restaurant_reservation.restaurant_table_view_kanban
+msgid "upcoming"
+msgstr "à venir"
